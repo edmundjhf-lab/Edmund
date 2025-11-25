@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="即学即用 - 今天学,今天用,今天见效的实战外语学习工具">
+    <title>即学即用 - 实战外语速学</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+JP:wght@300;400;500;700;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/战略版样式.css">
+</head>
+
+<body>
+    <!-- 主容器 -->
+    <div class="app-container">
+
+        <!-- 顶部导航 -->
+        <header class="top-nav">
+            <div class="logo">
+                <span class="logo-icon">⚡</span>
+                <span class="logo-text">即学即用</span>
+            </div>
+            <div class="user-info">
+                <span class="user-level">N5</span>
+                <span class="user-name">不动产营业</span>
+            </div>
+        </header>
+
+        <!-- 核心问题区 -->
+        <section class="hero-section">
+            <h1 class="main-question">今天要说什么?</h1>
+            <p class="sub-question">告诉我您的场景,我帮您快速准备</p>
+
+            <div class="quick-input">
+                <input type="text" id="scenario-quick-input" class="scenario-input-large"
+                    placeholder="例如: 下午3点要带客户看房...">
+                <button id="quick-generate-btn" class="btn-hero">
+                    <span class="btn-icon">🚀</span>
+                    <span>立即生成学习计划</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- 快速场景选择 -->
+        <section class="quick-scenarios">
+            <div class="section-header-inline">
+                <h2>🔥 热门场景</h2>
+                <span class="hint">点击快速开始</span>
+            </div>
+
+            <div class="scenario-grid" id="hot-scenarios">
+                <!-- 动态生成 -->
+            </div>
+        </section>
+
+        <!-- 我的场景库 -->
+        <section class="my-scenarios">
+            <div class="section-header-inline">
+                <h2>💼 我的工作场景</h2>
+                <button class="btn-text" id="add-custom-scenario">
+                    <span>➕</span> 添加自定义
+                </button>
+            </div>
+
+            <div class="scenario-list" id="my-scenario-list">
+                <!-- 动态生成 -->
+            </div>
+        </section>
+
+        <!-- 当前学习区 (初始隐藏) -->
+        <section class="learning-area hidden" id="learning-area">
+
+            <!-- 学习计划头部 -->
+            <div class="learning-header">
+                <button class="btn-back" id="back-to-home">
+                    <span>←</span> 返回
+                </button>
+                <div class="learning-title">
+                    <h2 id="current-scenario-title">看房引导</h2>
+                    <div class="learning-meta">
+                        <span class="meta-item">
+                            <span class="icon">📝</span>
+                            <span id="sentence-total">10句</span>
+                        </span>
+                        <span class="meta-item">
+                            <span class="icon">⏱️</span>
+                            <span id="estimated-time">15分钟</span>
+                        </span>
+                        <span class="meta-item">
+                            <span class="icon">🎯</span>
+                            <span id="mastery-level">掌握度 0%</span>
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 倒计时模式切换 -->
+            <div class="countdown-toggle">
+                <label class="toggle-switch">
+                    <input type="checkbox" id="countdown-mode">
+                    <span class="toggle-slider"></span>
+                </label>
+                <div class="toggle-label">
+                    <span class="toggle-title">⏰ 临战速学模式</span>
+                    <span class="toggle-desc">设置见面时间,智能安排学习计划</span>
+                </div>
+            </div>
+
+            <!-- 倒计时设置 (初始隐藏) -->
+            <div class="countdown-settings hidden" id="countdown-settings">
+                <div class="countdown-input-group">
+                    <label>距离见面还有:</label>
+                    <input type="number" id="countdown-hours" value="2" min="0" max="24">
+                    <span>小时</span>
+                    <input type="number" id="countdown-minutes" value="30" min="0" max="59">
+                    <span>分钟</span>
+                    <button class="btn-primary-small" id="start-countdown">开始倒计时学习</button>
+                </div>
+                <div class="countdown-plan" id="countdown-plan">
+                    <!-- 动态生成学习计划 -->
+                </div>
+            </div>
+
+            <!-- 播放控制 -->
+            <div class="player-controls-new">
+                <div class="voice-settings">
+                    <div class="voice-group-inline">
+                        <label>🇯🇵</label>
+                        <select id="voice-jp-new" class="voice-select-small"></select>
+                    </div>
+                    <div class="voice-group-inline">
+                        <label>🇨🇳</label>
+                        <select id="voice-cn-new" class="voice-select-small"></select>
+                    </div>
+                </div>
+
+                <div class="playback-buttons">
+                    <button id="play-all-new" class="btn-play">
+                        <span>▶️</span> 全部播放
+                    </button>
+                    <button id="play-starred-new" class="btn-play-secondary" disabled>
+                        <span>⭐</span> 播放重点
+                    </button>
+                    <button id="pause-new" class="btn-pause" disabled>
+                        <span>⏸</span> <span id="pause-text-new">暂停</span>
+                    </button>
+                    <button id="stop-new" class="btn-stop" disabled>
+                        <span>⏹</span> 停止
+                    </button>
+                </div>
+
+                <div class="player-status-new" id="player-status-new">
+                    准备就绪
+                </div>
+            </div>
+
+            <!-- 句子列表 -->
+            <div class="sentences-container">
+                <div class="sentences-header">
+                    <div class="filter-buttons">
+                        <button class="filter-btn active" data-filter="all">全部</button>
+                        <button class="filter-btn" data-filter="starred">重点</button>
+                        <button class="filter-btn" data-filter="mastered">已掌握</button>
+                    </div>
+                    <div class="view-toggle">
+                        <button class="view-btn active" data-view="card">
+                            <span>📇</span> 卡片
+                        </button>
+                        <button class="view-btn" data-view="list">
+                            <span>📋</span> 列表
+                        </button>
+                    </div>
+                </div>
+
+                <div class="sentences-grid" id="sentences-grid-new">
+                    <!-- 动态生成句子卡片 -->
+                </div>
+            </div>
+
+            <!-- 学习统计 -->
+            <div class="learning-stats">
+                <h3>📊 学习进度</h3>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-value" id="stat-learned">0</div>
+                        <div class="stat-label">已学习</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="stat-mastered">0</div>
+                        <div class="stat-label">已掌握</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="stat-time">0分钟</div>
+                        <div class="stat-label">学习时长</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="stat-starred">0</div>
+                        <div class="stat-label">重点句</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 实战建议 -->
+            <div class="practical-tips">
+                <h3>💡 实战建议</h3>
+                <div class="tips-content" id="practical-tips-content">
+                    <!-- 动态生成 -->
+                </div>
+            </div>
+
+        </section>
+
+        <!-- 底部工具栏 -->
+        <div class="bottom-toolbar">
+            <button class="tool-btn" id="export-cheatsheet">
+                <span>📄</span>
+                <span>生成小抄</span>
+            </button>
+            <button class="tool-btn" id="import-csv">
+                <span>📂</span>
+                <span>导入CSV</span>
+            </button>
+            <input type="file" id="csv-file-input" accept=".csv" style="display: none;">
+            <button class="tool-btn" id="share-scenario">
+                <span>🔗</span>
+                <span>分享场景</span>
+            </button>
+        </div>
+
+    </div>
+
+    <!-- JavaScript模块 -->
+    <script src="js/战略版数据.js"></script>
+    <script src="js/战略版AI.js"></script>
+    <script src="js/战略版语音.js"></script>
+    <script src="js/战略版主程序.js"></script>
+</body>
+
+</html>
